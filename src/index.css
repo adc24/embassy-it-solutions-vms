@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eef5fc;
+  --color-brand-100: #d8e8f8;
+  --color-brand-200: #b3d1f1;
+  --color-brand-300: #7fb2e6;
+  --color-brand-400: #4e93da;
+  --color-brand-500: #3a86d4; /* top-bar blue from existing site */
+  --color-brand-600: #1f6fc5; /* logo blue */
+  --color-brand-700: #185aa3;
+  --color-brand-800: #134a86;
+  --color-brand-900: #0b2f57;
+  --color-ink: #0f1f33;
+  --color-accent: #e31e24; /* logo red */
+  --color-accent-600: #c8161c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-white font-sans text-slate-600 antialiased;
+}
+h1, h2, h3, h4 {
+  @apply text-ink;
+  letter-spacing: -0.015em;
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-brand-600 text-white shadow-sm shadow-brand-600/20 hover:bg-brand-700 focus-visible:ring-brand-500;
+}
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-accent text-white shadow-sm shadow-accent/20 hover:bg-accent-600 focus-visible:ring-accent;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border border-slate-300 bg-white text-ink hover:border-brand-600 hover:text-brand-700 focus-visible:ring-brand-500;
+}
+.btn-ghost-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border border-white/40 text-white hover:bg-white/10 focus-visible:ring-white;
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-brand-600;
+}
+.eyebrow::before {
+  content: "";
+  @apply inline-block h-0.5 w-6 rounded bg-accent;
+}
+
+.field-label {
+  @apply mb-1.5 block text-sm font-bold text-ink;
+}
+.field {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100;
+}
+.field-error {
+  @apply border-accent focus:border-accent focus:ring-red-100;
+}
